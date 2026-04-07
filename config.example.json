@@ -1,0 +1,90 @@
+{
+  "server": {
+    "port": 5250,
+    "maxConnections": 10,
+    "logLevel": "info"
+  },
+  "channels": {
+    "1": {
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "maxLayers": 100,
+      "consumers": [
+        {
+          "type": "WINDOW",
+          "title": "HTML5 Player Preview",
+          "width": 1280,
+          "height": 720,
+          "framerate": 60,
+          "fullscreen": false
+        },
+        {
+          "type": "HDMI",
+          "displayId": 0
+        },
+        {
+          "type": "SRT",
+          "streamUrl": "srt://192.168.1.100:9000?latency=200&mode=caller",
+          "bitrate": 4000,
+          "width": 1920,
+          "height": 1080,
+          "framerate": 60
+        }
+      ]
+    },
+    "2": {
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "consumers": [
+        {
+          "type": "RTSP",
+          "streamUrl": "rtsp://192.168.1.101:8554/stream",
+          "bitrate": 4000,
+          "profile": "high",
+          "preset": "ultrafast"
+        },
+        {
+          "type": "NDI",
+          "title": "Pi5-NDI-Output",
+          "ndiGroup": "public",
+          "clockSync": true
+        },
+        {
+          "type": "SDI",
+          "devicePath": "/dev/video0"
+        }
+      ]
+    },
+    "3": {
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "consumers": [
+        {
+          "type": "USB",
+          "devicePath": "/dev/video2"
+        },
+        {
+          "type": "FILE",
+          "filename": "/var/recordings/output.mp4"
+        }
+      ]
+    }
+  },
+  "layers": {
+    "maxPerChannel": 100,
+    "defaultWidth": 1920,
+    "defaultHeight": 1080
+  },
+  "paths": {
+    "htmlRoot": "./www",
+    "templates": "./templates",
+    "logs": "./logs",
+    "cache": "./cache"
+  }
+}

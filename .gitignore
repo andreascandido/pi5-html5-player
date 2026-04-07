@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+bin/
+lib/
+*.o
+*.a
+*.so
+*.dylib
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Config local
+config.json
+config.local.json
+
+# CEF
+cef/
+libcef_dll/
+include/cef*
+
+# Dependencies
+deps/
+external/
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
